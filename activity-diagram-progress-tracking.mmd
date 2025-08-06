@@ -1,0 +1,77 @@
+graph TD
+    Start([Member wants to log progress]) --> Login{Is user logged in?}
+    
+    Login -->|No| LoginPage[Redirect to login page]
+    LoginPage --> LoginProcess[User enters credentials]
+    LoginProcess --> AuthCheck{Authentication successful?}
+    AuthCheck -->|No| LoginError[Display error message]
+    LoginError --> LoginPage
+    AuthCheck -->|Yes| Dashboard
+    
+    Login -->|Yes| Dashboard[Navigate to progress tracking]
+    
+    Dashboard --> CheckAssignment{Has active diet plan assignment?}
+    CheckAssignment -->|No| NoAssignment[Display message: No active plan]
+    NoAssignment --> RequestTrainer[Option to request trainer]
+    RequestTrainer --> End([End])
+    
+    CheckAssignment -->|Yes| ProgressForm[Display progress entry form]
+    
+    ProgressForm --> EnterWeight[Enter current weight]
+    EnterWeight --> ValidateWeight{Weight within valid range?}
+    ValidateWeight -->|No| WeightError[Display weight validation error]
+    WeightError --> EnterWeight
+    ValidateWeight -->|Yes| EnterMeasurements
+    
+    EnterMeasurements[Enter body measurements] --> ValidateMeasurements{Measurements valid?}
+    ValidateMeasurements -->|No| MeasurementError[Display measurement error]
+    MeasurementError --> EnterMeasurements
+    ValidateMeasurements -->|Yes| EnterAdherence
+    
+    EnterAdherence[Rate diet plan adherence] --> ValidateAdherence{Adherence score valid?}
+    ValidateAdherence -->|No| AdherenceError[Display adherence error]
+    AdherenceError --> EnterAdherence
+    ValidateAdherence -->|Yes| OptionalData
+    
+    OptionalData[Enter optional data] --> AddPhotos{Want to add progress photos?}
+    AddPhotos -->|Yes| UploadPhotos[Upload progress photos]
+    UploadPhotos --> ValidatePhotos{Photos valid format/size?}
+    ValidatePhotos -->|No| PhotoError[Display photo upload error]
+    PhotoError --> UploadPhotos
+    ValidatePhotos -->|Yes| AddNotes
+    AddPhotos -->|No| AddNotes
+    
+    AddNotes[Add notes about progress] --> ReviewData[Review entered data]
+    ReviewData --> ConfirmSubmit{Confirm submission?}
+    ConfirmSubmit -->|No| ProgressForm
+    
+    ConfirmSubmit -->|Yes| SaveProgress[Save progress to database]
+    SaveProgress --> SaveSuccess{Save successful?}
+    SaveSuccess -->|No| SaveError[Display save error]
+    SaveError --> ReviewData
+    
+    SaveSuccess -->|Yes| CalculateMetrics[Calculate progress metrics]
+    CalculateMetrics --> UpdateCharts[Update progress charts]
+    UpdateCharts --> NotifyTrainer[Send notification to trainer]
+    NotifyTrainer --> CheckMilestone{Progress milestone reached?}
+    
+    CheckMilestone -->|Yes| SendCongrats[Send congratulations notification]
+    SendCongrats --> DisplaySuccess
+    CheckMilestone -->|No| DisplaySuccess[Display success message]
+    
+    DisplaySuccess --> ShowUpdatedProgress[Show updated progress dashboard]
+    ShowUpdatedProgress --> OfferShare{Offer to share progress?}
+    OfferShare -->|Yes| ShareProgress[Share progress with trainer/social]
+    ShareProgress --> End
+    OfferShare -->|No| End
+    
+    %% Styling
+    classDef startEnd fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef process fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef decision fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef error fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+    
+    class Start,End startEnd
+    class LoginPage,LoginProcess,Dashboard,ProgressForm,EnterWeight,EnterMeasurements,EnterAdherence,OptionalData,UploadPhotos,AddNotes,ReviewData,SaveProgress,CalculateMetrics,UpdateCharts,NotifyTrainer,SendCongrats,DisplaySuccess,ShowUpdatedProgress,ShareProgress,NoAssignment,RequestTrainer process
+    class Login,AuthCheck,CheckAssignment,ValidateWeight,ValidateMeasurements,ValidateAdherence,AddPhotos,ValidatePhotos,ConfirmSubmit,SaveSuccess,CheckMilestone,OfferShare decision
+    class LoginError,WeightError,MeasurementError,AdherenceError,PhotoError,SaveError error

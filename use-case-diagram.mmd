@@ -1,0 +1,88 @@
+graph TB
+    %% Actors
+    Trainer[Trainer]
+    Admin[Admin]
+    Member[Member/User]
+    NonRegistered[Non-Registered User]
+    
+    %% System boundary
+    subgraph System["Gym Diet Plan Management System"]
+        %% Trainer Use Cases
+        CreateDietPlan[Create Diet Plan]
+        EditDietPlan[Edit Diet Plan]
+        DeleteDietPlan[Delete Diet Plan]
+        AssignDietPlan[Assign Diet Plan to Member]
+        ViewMemberProgress[View Member Progress]
+        CommunicateWithMember[Communicate with Member]
+        UpdateTrainerProfile[Update Trainer Profile]
+        OfferPublicPlans[Offer Plans to Non-Registered Users]
+        
+        %% Admin Use Cases
+        ManageMembers[Manage Member Accounts]
+        ManageTrainers[Manage Trainer Accounts]
+        MonitorDietPlans[Monitor Diet Plans]
+        ViewSystemProgress[View System Progress]
+        ManageMemberships[Manage Memberships]
+        GenerateReports[Generate System Reports]
+        
+        %% Member Use Cases
+        ViewDietPlan[View Diet Plan]
+        FollowDietPlan[Follow Diet Plan]
+        TrackProgress[Track Progress]
+        ReceiveReminders[Receive Reminders]
+        UpdatePersonalMetrics[Update Weight/Age]
+        ViewProgressGraphs[View Progress Graphs]
+        OptForTrainer[Opt for Personal Trainer]
+        CommunicateWithTrainer[Communicate with Trainer]
+        
+        %% Non-Registered User Use Cases
+        GetRecommendations[Get Diet Recommendations]
+        ViewPublicPlans[View Public Plans]
+        RegisterAccount[Register Account]
+    end
+    
+    %% Trainer connections
+    Trainer --> CreateDietPlan
+    Trainer --> EditDietPlan
+    Trainer --> DeleteDietPlan
+    Trainer --> AssignDietPlan
+    Trainer --> ViewMemberProgress
+    Trainer --> CommunicateWithMember
+    Trainer --> UpdateTrainerProfile
+    Trainer --> OfferPublicPlans
+    
+    %% Admin connections
+    Admin --> ManageMembers
+    Admin --> ManageTrainers
+    Admin --> MonitorDietPlans
+    Admin --> ViewSystemProgress
+    Admin --> ManageMemberships
+    Admin --> GenerateReports
+    
+    %% Member connections
+    Member --> ViewDietPlan
+    Member --> FollowDietPlan
+    Member --> TrackProgress
+    Member --> ReceiveReminders
+    Member --> UpdatePersonalMetrics
+    Member --> ViewProgressGraphs
+    Member --> OptForTrainer
+    Member --> CommunicateWithTrainer
+    
+    %% Non-Registered User connections
+    NonRegistered --> GetRecommendations
+    NonRegistered --> ViewPublicPlans
+    NonRegistered --> RegisterAccount
+    
+    %% Include relationships
+    FollowDietPlan -.-> ViewDietPlan
+    AssignDietPlan -.-> CreateDietPlan
+    CommunicateWithMember -.-> ViewMemberProgress
+    OptForTrainer -.-> RegisterAccount
+    
+    %% Styling
+    classDef actor fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef usecase fill:#f3e5f5,stroke:#4a148c,stroke-width:1px
+    
+    class Trainer,Admin,Member,NonRegistered actor
+    class CreateDietPlan,EditDietPlan,DeleteDietPlan,AssignDietPlan,ViewMemberProgress,CommunicateWithMember,UpdateTrainerProfile,OfferPublicPlans,ManageMembers,ManageTrainers,MonitorDietPlans,ViewSystemProgress,ManageMemberships,GenerateReports,ViewDietPlan,FollowDietPlan,TrackProgress,ReceiveReminders,UpdatePersonalMetrics,ViewProgressGraphs,OptForTrainer,CommunicateWithTrainer,GetRecommendations,ViewPublicPlans,RegisterAccount usecase

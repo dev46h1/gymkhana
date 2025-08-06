@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Mermaid Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+    <h1>Simple Mermaid Test</h1>
+    
+    <h2>Test 1: Basic Flowchart</h2>
+    <div class="mermaid">
+        flowchart TD
+            A[Start] --> B[Process]
+            B --> C[End]
+    </div>
+    
+    <h2>Test 2: Simple ER Diagram</h2>
+    <div class="mermaid">
+        erDiagram
+            USER {
+                string id
+                string name
+            }
+            PLAN {
+                string id
+                string title
+            }
+            USER ||--o{ PLAN : creates
+    </div>
+    
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+</html>

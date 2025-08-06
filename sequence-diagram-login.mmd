@@ -1,0 +1,65 @@
+sequenceDiagram
+    participant U as User (Trainer/Admin/Member)
+    participant WA as Web Application
+    participant AG as API Gateway
+    participant AS as Auth Service
+    participant DB as Database
+    participant CS as Cache Service
+    participant NS as Notification Service
+    
+    Note over U,NS: User Login Sequence
+    
+    U->>WA: Enter credentials (email, password)
+    WA->>AG: POST /api/v1/auth/login
+    AG->>AS: Forward login request
+    
+    AS->>DB: Query user by email
+    DB-->>AS: Return user data
+    
+    alt User exists and password valid
+        AS->>AS: Validate password hash
+        AS->>AS: Generate JWT token
+        AS->>CS: Store session data
+        CS-->>AS: Session stored
+        
+        AS->>NS: Send login notification
+        NS-->>AS: Notification queued
+        
+        AS-->>AG: Return JWT token + user data
+        AG-->>WA: Return authentication response
+        WA-->>U: Redirect to dashboard
+        
+        Note over U: User successfully logged in
+        
+    else Invalid credentials
+        AS-->>AG: Return error (401 Unauthorized)
+        AG-->>WA: Return error response
+        WA-->>U: Display error message
+        
+        Note over U: Login failed
+    end
+    
+    Note over U,NS: Post-Login Dashboard Loading
+    
+    U->>WA: Access dashboard
+    WA->>AG: GET /api/v1/dashboard (with JWT)
+    AG->>AS: Validate JWT token
+    
+    alt Valid token
+        AS->>CS: Check session validity
+        CS-->>AS: Session valid
+        AS-->>AG: Token validated
+        
+        AG->>AS: Get user permissions
+        AS->>DB: Query user roles/permissions
+        DB-->>AS: Return permissions
+        AS-->>AG: Return user context
+        
+        AG-->>WA: Return dashboard data
+        WA-->>U: Display personalized dashboard
+        
+    else Invalid/Expired token
+        AS-->>AG: Return error (401 Unauthorized)
+        AG-->>WA: Return authentication error
+        WA-->>U: Redirect to login page
+    end

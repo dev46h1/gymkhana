@@ -1,0 +1,222 @@
+classDiagram
+    %% Abstract Base Classes
+    class User {
+        <<abstract>>
+        -String userId
+        -String username
+        -String email
+        -String passwordHash
+        -String firstName
+        -String lastName
+        -String phoneNumber
+        -Date dateOfBirth
+        -DateTime createdAt
+        -DateTime updatedAt
+        -Boolean isActive
+        +login() Boolean
+        +logout() Boolean
+        +updateProfile() Boolean
+        +changePassword() Boolean
+        +validateCredentials() Boolean
+    }
+    
+    %% User Subclasses
+    class Admin {
+        -Integer adminLevel
+        -List~String~ permissions
+        +createUser() Boolean
+        +updateUser() Boolean
+        +deleteUser() Boolean
+        +manageMembership() Boolean
+        +viewSystemReports() List~Report~
+        +monitorTrainerActivity() List~Activity~
+    }
+    
+    class Trainer {
+        -List~String~ specialization
+        -Integer experience
+        -List~String~ certification
+        -Float rating
+        -List~Member~ assignedMembers
+        +createDietPlan() DietPlan
+        +updateDietPlan() Boolean
+        +deleteDietPlan() Boolean
+        +assignDietPlan() Boolean
+        +viewMemberProgress() List~Progress~
+        +sendMessage() Boolean
+        +generateRecommendation() Recommendation
+    }
+    
+    class Member {
+        -String membershipType
+        -Date membershipStartDate
+        -Date membershipEndDate
+        -Float currentWeight
+        -Float targetWeight
+        -Float height
+        -String activityLevel
+        -List~String~ dietaryRestrictions
+        -Trainer assignedTrainer
+        -DietPlan currentDietPlan
+        +updateWeight() Boolean
+        +viewDietPlan() DietPlan
+        +trackProgress() Progress
+        +sendMessageToTrainer() Boolean
+        +optForPersonalTrainer() Boolean
+        +viewProgressGraphs() List~Chart~
+    }
+    
+    %% Diet Plan Classes
+    class DietPlan {
+        -String planId
+        -String planName
+        -String description
+        -Trainer createdBy
+        -String targetGoal
+        -Integer duration
+        -Integer totalCalories
+        -Macronutrients macronutrients
+        -List~Meal~ meals
+        -DateTime createdAt
+        -DateTime updatedAt
+        -Boolean isActive
+        +addMeal() Boolean
+        +removeMeal() Boolean
+        +updateMeal() Boolean
+        +calculateTotalCalories() Integer
+        +validateNutrition() Boolean
+        +generateShoppingList() List~String~
+    }
+    
+    class Meal {
+        -String mealId
+        -String mealName
+        -String mealType
+        -List~Ingredient~ ingredients
+        -String instructions
+        -Integer prepTime
+        -Integer calories
+        -Macronutrients macronutrients
+        +addIngredient() Boolean
+        +removeIngredient() Boolean
+        +calculateCalories() Integer
+        +calculateMacros() Macronutrients
+    }
+    
+    class Ingredient {
+        -String ingredientId
+        -String name
+        -Float quantity
+        -String unit
+        -Float caloriesPerUnit
+        -Macronutrients macronutrients
+        +calculateTotalCalories() Float
+        +calculateTotalMacros() Macronutrients
+    }
+    
+    class Macronutrients {
+        -Float protein
+        -Float carbohydrates
+        -Float fats
+        -Float fiber
+        +calculateTotalCalories() Float
+        +getProteinPercentage() Float
+    }
+    
+    %% Progress Tracking Classes
+    class Progress {
+        -String progressId
+        -Member member
+        -Date date
+        -Float weight
+        -Float bodyFatPercentage
+        -Float muscleMass
+        -Float adherenceScore
+        -String notes
+        -List~String~ photos
+        +calculateWeightChange() Float
+        +calculateAdherence() Float
+        +generateProgressReport() Report
+    }
+    
+    class ProgressTracker {
+        -Member member
+        -List~Progress~ progressHistory
+        +addProgress() Boolean
+        +getProgressByDateRange() List~Progress~
+        +calculateAverageAdherence() Float
+        +generateTrendAnalysis() TrendAnalysis
+        +createProgressCharts() List~Chart~
+    }
+    
+    %% Communication Classes
+    class Message {
+        -String messageId
+        -User sender
+        -User receiver
+        -String content
+        -DateTime timestamp
+        -Boolean isRead
+        -String messageType
+        +markAsRead() Boolean
+        +reply() Message
+    }
+    
+    class Notification {
+        -String notificationId
+        -User recipient
+        -String title
+        -String content
+        -String type
+        -DateTime scheduledTime
+        -DateTime sentTime
+        -Boolean isRead
+        +send() Boolean
+        +markAsRead() Boolean
+        +reschedule() Boolean
+    }
+    
+    %% Assignment Class
+    class Assignment {
+        -String assignmentId
+        -Trainer trainer
+        -Member member
+        -DietPlan dietPlan
+        -Date startDate
+        -Date endDate
+        -String status
+        +activate() Boolean
+        +complete() Boolean
+        +pause() Boolean
+        +cancel() Boolean
+    }
+    
+    %% Relationships
+    User <|-- Admin
+    User <|-- Trainer
+    User <|-- Member
+    
+    Trainer "1" --> "*" Member : assigns
+    Trainer "1" --> "*" DietPlan : creates
+    Trainer "1" --> "*" Assignment : manages
+    
+    Member "1" --> "*" Progress : tracks
+    Member "1" --> "0..1" Trainer : assignedTo
+    Member "1" --> "*" Assignment : receives
+    
+    DietPlan "1" --> "*" Meal : contains
+    Meal "*" --> "*" Ingredient : includes
+    Meal "1" --> "1" Macronutrients : has
+    Ingredient "1" --> "1" Macronutrients : contains
+    
+    Assignment "1" --> "1" Trainer : assignedBy
+    Assignment "1" --> "1" Member : assignedTo
+    Assignment "1" --> "1" DietPlan : uses
+    Assignment "1" --> "*" Progress : tracks
+    
+    User "1" --> "*" Message : sends
+    User "1" --> "*" Message : receives
+    User "1" --> "*" Notification : receives
+    
+    Member "1" --> "1" ProgressTracker : uses
+    ProgressTracker "1" --> "*" Progress : manages

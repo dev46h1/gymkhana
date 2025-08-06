@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Diet Plan Management System - Visual Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.9.0/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+        }
+        .diagram-container {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .diagram-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .mermaid {
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .navigation {
+            background-color: #34495e;
+            padding: 15px;
+            margin: -30px -30px 30px -30px;
+            border-radius: 10px 10px 0 0;
+        }
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .navigation a:hover {
+            background-color: #2c3e50;
+        }
+        .description {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navigation">
+            <a href="#use-case">Use Case</a>
+            <a href="#er-diagram">ER</a>
+            <a href="#class-diagram">Class</a>
+            <a href="#data-flow">Data Flow</a>
+            <a href="#system-arch">System Architecture</a>
+            <a href="#sequence">Sequence</a>
+            <a href="#activity">Activity</a>
+        </div>
+
+        <h1>🏋️ Gym Diet Plan Management System</h1>
+
+        <div class="description">
+            <strong>System Overview:</strong> A comprehensive gym management system with three main actors:
+            <ul>
+                <li><strong>Trainer:</strong> Manages diet plans, assigns them to users, communicates with members</li>
+                <li><strong>Admin:</strong> Manages accounts, monitors system, handles memberships</li>
+                <li><strong>User/Member:</strong> Follows diet plans, tracks progress, communicates with trainers</li>
+            </ul>
+        </div>
+
+        <div id="use-case" class="diagram-container">
+            <div class="diagram-title">📋 Use Case Diagram</div>
+            <div class="description">
+                Shows all interactions between the three actors (Trainer, Admin, Member, Non-Registered User) and the system functionalities.
+            </div>
+            <div class="mermaid">
+graph TB
+    %% Actors
+    Trainer[👨‍💼 Trainer]
+    Admin[👨‍💻 Admin]
+    Member[👤 Member/User]
+    NonRegistered[🚶 Non-Registered User]
+    
+    %% System boundary
+    subgraph "Gym Diet Plan Management System"
+        %% Trainer Use Cases
+        CreateDietPlan[Create Diet Plan]
+        EditDietPlan[Edit Diet Plan]
+        DeleteDietPlan[Delete Diet Plan]
+        AssignDietPlan[Assign Diet Plan to Member]
+        ViewMemberProgress[View Member Progress]
+        CommunicateWithMember[Communicate with Member]
+        UpdateTrainerProfile[Update Trainer Profile]
+        OfferPublicPlans[Offer Plans to Non-Registered Users]
+        
+        %% Admin Use Cases
+        ManageMembers[Manage Member Accounts]
+        ManageTrainers[Manage Trainer Accounts]
+        MonitorDietPlans[Monitor Diet Plans]
+        ViewSystemProgress[View System Progress]
+        ManageMemberships[Manage Memberships]
+        GenerateReports[Generate System Reports]
+        
+        %% Member Use Cases
+        ViewDietPlan[View Diet Plan]
+        FollowDietPlan[Follow Diet Plan]
+        TrackProgress[Track Progress]
+        ReceiveReminders[Receive Reminders]
+        UpdatePersonalMetrics[Update Weight/Age]
+        ViewProgressGraphs[View Progress Graphs]
+        OptForTrainer[Opt for Personal Trainer]
+        CommunicateWithTrainer[Communicate with Trainer]
+        
+        %% Non-Registered User Use Cases
+        GetRecommendations[Get Diet Recommendations]
+        ViewPublicPlans[View Public Plans]
+        RegisterAccount[Register Account]
+    end
+    
+    %% Trainer connections
+    Trainer --> CreateDietPlan
+    Trainer --> EditDietPlan
+    Trainer --> DeleteDietPlan
+    Trainer --> AssignDietPlan
+    Trainer --> ViewMemberProgress
+    Trainer --> CommunicateWithMember
+    Trainer --> UpdateTrainerProfile
+    Trainer --> OfferPublicPlans
+    
+    %% Admin connections
+    Admin --> ManageMembers
+    Admin --> ManageTrainers
+    Admin --> MonitorDietPlans
+    Admin --> ViewSystemProgress
+    Admin --> ManageMemberships
+    Admin --> GenerateReports
+    
+    %% Member connections
+    Member --> ViewDietPlan
+    Member --> FollowDietPlan
+    Member --> TrackProgress
+    Member --> ReceiveReminders
+    Member --> UpdatePersonalMetrics
+    Member --> ViewProgressGraphs
+    Member --> OptForTrainer
+    Member --> CommunicateWithTrainer
+    
+    %% Non-Registered User connections
+    NonRegistered --> GetRecommendations
+    NonRegistered --> ViewPublicPlans
+    NonRegistered --> RegisterAccount
+    
+    %% Include relationships
+    FollowDietPlan -.-> ViewDietPlan
+    AssignDietPlan -.-> CreateDietPlan
+    CommunicateWithMember -.-> ViewMemberProgress
+    OptForTrainer -.-> RegisterAccount
+    
+    %% Styling
+    classDef actor fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef usecase fill:#f3e5f5,stroke:#4a148c,stroke-width:1px
+    classDef system fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    
+    class Trainer,Admin,Member,NonRegistered actor
+    class CreateDietPlan,EditDietPlan,DeleteDietPlan,AssignDietPlan,ViewMemberProgress,CommunicateWithMember,UpdateTrainerProfile,OfferPublicPlans,ManageMembers,ManageTrainers,MonitorDietPlans,ViewSystemProgress,ManageMemberships,GenerateReports,ViewDietPlan,FollowDietPlan,TrackProgress,ReceiveReminders,UpdatePersonalMetrics,ViewProgressGraphs,OptForTrainer,CommunicateWithTrainer,GetRecommendations,ViewPublicPlans,RegisterAccount usecase
+            </div>
+        </div>
+
+        <div id="er-diagram" class="diagram-container">
+            <div class="diagram-title">🗄️ Entity Relationship Diagram</div>
+            <div class="description">
+                Complete database schema showing all entities, attributes, and relationships between tables.
+            </div>
+            <div class="mermaid">
+erDiagram
+    USERS {
+        varchar user_id PK
+        varchar username UK
+        varchar email UK
+        varchar password_hash
+        varchar first_name
+        varchar last_name
+        varchar phone_number
+        date date_of_birth
+        enum user_type
+        varchar profile_image_url
+        boolean is_active
+        boolean email_verified
+        timestamp last_login
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    ADMINS {
+        varchar user_id PK,FK
+        int admin_level
+        json permissions
+        varchar department
+        varchar employee_id
+    }
+    
+    TRAINERS {
+        varchar user_id PK,FK
+        json specializations
+        int experience_years
+        json certifications
+        decimal rating
+        text bio
+        decimal hourly_rate
+        json availability_schedule
+        int max_clients
+    }
+    
+    MEMBERS {
+        varchar user_id PK,FK
+        decimal current_weight
+        decimal target_weight
+        decimal height
+        enum activity_level
+        json dietary_restrictions
+        json health_conditions
+        varchar emergency_contact
+        varchar assigned_trainer_id FK
+    }
+    
+    MEMBERSHIPS {
+        varchar membership_id PK
+        varchar member_id FK
+        enum membership_type
+        date start_date
+        date end_date
+        enum status
+        decimal payment_amount
+        enum payment_frequency
+        boolean auto_renewal
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    DIET_PLANS {
+        varchar plan_id PK
+        varchar plan_name
+        text description
+        varchar created_by FK
+        enum target_goal
+        int duration_days
+        int total_calories
+        decimal protein_grams
+        decimal carbs_grams
+        decimal fats_grams
+        decimal fiber_grams
+        enum difficulty_level
+        boolean is_public
+        boolean is_active
+        json tags
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    INGREDIENTS {
+        varchar ingredient_id PK
+        varchar name UK
+        varchar category
+        int calories_per_100g
+        decimal protein_per_100g
+        decimal carbs_per_100g
+        decimal fats_per_100g
+        decimal fiber_per_100g
+        json common_allergens
+        boolean is_vegetarian
+        boolean is_vegan
+        boolean is_gluten_free
+        timestamp created_at
+    }
+    
+    MEALS {
+        varchar meal_id PK
+        varchar plan_id FK
+        varchar meal_name
+        enum meal_type
+        int meal_order
+        text instructions
+        int prep_time_minutes
+        int cook_time_minutes
+        int servings
+        int calories
+        decimal protein_grams
+        decimal carbs_grams
+        decimal fats_grams
+        decimal fiber_grams
+        varchar meal_image_url
+    }
+    
+    MEAL_INGREDIENTS {
+        varchar meal_id PK,FK
+        varchar ingredient_id PK,FK
+        decimal quantity
+        varchar unit
+        boolean is_optional
+        varchar preparation_note
+    }
+    
+    ASSIGNMENTS {
+        varchar assignment_id PK
+        varchar trainer_id FK
+        varchar member_id FK
+        varchar plan_id FK
+        date start_date
+        date end_date
+        text customization_notes
+        enum status
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    PROGRESS {
+        varchar progress_id PK
+        varchar member_id FK
+        varchar assignment_id FK
+        date record_date
+        decimal weight
+        decimal body_fat_percentage
+        decimal muscle_mass
+        decimal adherence_score
+        text notes
+        json progress_photos
+        int energy_level
+        int mood_rating
+        timestamp created_at
+    }
+    
+    MESSAGES {
+        varchar message_id PK
+        varchar sender_id FK
+        varchar receiver_id FK
+        varchar subject
+        text content
+        enum message_type
+        json attachments
+        timestamp sent_at
+        timestamp read_at
+        boolean is_deleted
+        varchar parent_message_id FK
+    }
+    
+    NOTIFICATIONS {
+        varchar notification_id PK
+        varchar recipient_id FK
+        varchar title
+        text content
+        enum notification_type
+        enum priority
+        timestamp scheduled_time
+        timestamp sent_time
+        timestamp read_time
+        boolean is_active
+        varchar action_url
+        json metadata
+    }
+    
+    %% Relationships
+    USERS ||--o{ ADMINS : "is_a"
+    USERS ||--o{ TRAINERS : "is_a"
+    USERS ||--o{ MEMBERS : "is_a"
+    
+    TRAINERS ||--o{ MEMBERS : "assigned_to"
+    MEMBERS ||--o{ MEMBERSHIPS : "has"
+    
+    TRAINERS ||--o{ DIET_PLANS : "creates"
+    DIET_PLANS ||--o{ MEALS : "contains"
+    MEALS ||--o{ MEAL_INGREDIENTS : "includes"
+    INGREDIENTS ||--o{ MEAL_INGREDIENTS : "used_in"
+    
+    TRAINERS ||--o{ ASSIGNMENTS : "creates"
+    MEMBERS ||--o{ ASSIGNMENTS : "receives"
+    DIET_PLANS ||--o{ ASSIGNMENTS : "assigned_as"
+    
+    MEMBERS ||--o{ PROGRESS : "tracks"
+    ASSIGNMENTS ||--o{ PROGRESS : "measured_for"
+    
+    USERS ||--o{ MESSAGES : "sends"
+    USERS ||--o{ MESSAGES : "receives"
+    MESSAGES ||--o{ MESSAGES : "replies_to"
+    
+    USERS ||--o{ NOTIFICATIONS : "receives"
+            </div>
+        </div>
+
+        <div id="class-diagram" class="diagram-container">
+            <div class="diagram-title">🏗️ Class Diagram</div>
+            <div class="description">
+                Object-oriented design showing classes, inheritance relationships, attributes, and methods.
+            </div>
+            <div class="mermaid">
+classDiagram
+    class User {
+        +userId : String
+        +username : String
+        +email : String
+        +firstName : String
+        +lastName : String
+        +login()
+        +logout()
+        +updateProfile()
+    }
+    
+    class Admin {
+        +adminLevel : int
+        +department : String
+        +createUser()
+        +updateUser()
+        +deleteUser()
+        +manageMembership()
+    }
+    
+    class Trainer {
+        +experience : int
+        +rating : float
+        +bio : String
+        +createDietPlan()
+        +updateDietPlan()
+        +assignDietPlan()
+        +viewMemberProgress()
+    }
+    
+    class Member {
+        +currentWeight : float
+        +targetWeight : float
+        +height : float
+        +activityLevel : String
+        +updateWeight()
+        +viewDietPlan()
+        +trackProgress()
+    }
+    
+    class DietPlan {
+        +planId : String
+        +planName : String
+        +description : String
+        +duration : int
+        +isActive : bool
+        +addMeal()
+        +removeMeal()
+    }
+    
+    class Progress {
+        +progressId : String
+        +date : String
+        +weight : float
+        +adherenceScore : float
+        +calculateWeightChange()
+    }
+    
+    User <|-- Admin
+    User <|-- Trainer
+    User <|-- Member
+    Trainer --> DietPlan
+    Member --> Progress
+    </div>
+        </div>
+
+        <div id="data-flow" class="diagram-container">
+            <div class="diagram-title">🔄 Data Flow Diagram</div>
+            <div class="description">
+                Shows how data moves through the system between actors, processes, and data stores.
+            </div>
+            <div class="mermaid">
+graph TD
+    %% External Entities
+    Trainer[👨‍💼 Trainer]
+    Admin[👨‍💻 Admin]
+    Member[👤 Member]
+    NonRegistered[🚶 Non-Registered User]
+    
+    %% Level 0 - Context Diagram
+    subgraph "Gym Diet Plan Management System"
+        %% Main Processes
+        P1[1.0<br/>User Authentication<br/>& Authorization]
+        P2[2.0<br/>Diet Plan<br/>Management]
+        P3[3.0<br/>Member<br/>Management]
+        P4[4.0<br/>Progress<br/>Tracking]
+        P5[5.0<br/>Communication<br/>System]
+        P6[6.0<br/>Notification<br/>System]
+        P7[7.0<br/>Reporting &<br/>Analytics]
+        
+        %% Data Stores
+        DS1[(D1: Users)]
+        DS2[(D2: Diet Plans)]
+        DS3[(D3: Assignments)]
+        DS4[(D4: Progress)]
+        DS5[(D5: Messages)]
+        DS6[(D6: Notifications)]
+        DS7[(D7: Memberships)]
+    end
+    
+    %% External Entity to Process Flows
+    Trainer -->|Login Credentials| P1
+    Admin -->|Login Credentials| P1
+    Member -->|Login Credentials| P1
+    NonRegistered -->|Registration Data| P1
+    
+    Trainer -->|Diet Plan Data| P2
+    Trainer -->|Assignment Data| P3
+    Trainer -->|Progress Queries| P4
+    Trainer -->|Messages| P5
+    
+    Admin -->|User Management Data| P3
+    Admin -->|System Queries| P7
+    Admin -->|Membership Data| P3
+    
+    Member -->|Progress Data| P4
+    Member -->|Profile Updates| P3
+    Member -->|Messages| P5
+    Member -->|Trainer Requests| P3
+    
+    NonRegistered -->|Age/Weight Data| P2
+    
+    %% Process to External Entity Flows
+    P1 -->|Authentication Status| Trainer
+    P1 -->|Authentication Status| Admin
+    P1 -->|Authentication Status| Member
+    P1 -->|Registration Confirmation| NonRegistered
+    
+    P2 -->|Diet Plans| Trainer
+    P2 -->|Assigned Plans| Member
+    P2 -->|Recommendations| NonRegistered
+    
+    P3 -->|Member Lists| Trainer
+    P3 -->|User Reports| Admin
+    P3 -->|Profile Data| Member
+    
+    P4 -->|Progress Reports| Trainer
+    P4 -->|Progress Charts| Member
+    P4 -->|System Analytics| Admin
+    
+    P5 -->|Messages| Trainer
+    P5 -->|Messages| Member
+    
+    P6 -->|Notifications| Trainer
+    P6 -->|Notifications| Admin
+    P6 -->|Notifications| Member
+    
+    P7 -->|Reports| Admin
+    P7 -->|Analytics| Trainer
+    
+    %% Process to Data Store Flows
+    P1 <-->|User Data| DS1
+    P2 <-->|Plan Data| DS2
+    P3 <-->|Assignment Data| DS3
+    P3 <-->|Membership Data| DS7
+    P4 <-->|Progress Data| DS4
+    P5 <-->|Message Data| DS5
+    P6 <-->|Notification Data| DS6
+    P7 -->|Query Data| DS1
+    P7 -->|Query Data| DS2
+    P7 -->|Query Data| DS3
+    P7 -->|Query Data| DS4
+    
+    %% Inter-Process Flows
+    P1 -->|User Validation| P2
+    P1 -->|User Validation| P3
+    P1 -->|User Validation| P4
+    P1 -->|User Validation| P5
+    
+    P2 -->|Plan Assignment| P3
+    P3 -->|Assignment Info| P4
+    P4 -->|Progress Updates| P6
+    P5 -->|Message Events| P6
+    
+    %% Styling
+    classDef entity fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef process fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef datastore fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    
+    class Trainer,Admin,Member,NonRegistered entity
+    class P1,P2,P3,P4,P5,P6,P7 process
+    class DS1,DS2,DS3,DS4,DS5,DS6,DS7 datastore
+            </div>
+        </div>
+
+        <div id="system-arch" class="diagram-container">
+            <div class="diagram-title">🏛️ System Architecture Diagram</div>
+            <div class="description">
+                High-level system architecture showing all components, services, and technology stack.
+            </div>
+            <div class="mermaid">
+graph TB
+    %% Client Layer
+    subgraph "Client Layer"
+        WebApp[🌐 Web Application<br/>React.js + TypeScript]
+        MobileApp[📱 Mobile Application<br/>React Native]
+        AdminPanel[⚙️ Admin Panel<br/>React.js Dashboard]
+    end
+    
+    %% Load Balancer
+    LB[🔄 Load Balancer<br/>AWS ALB / Nginx]
+    
+    %% API Gateway
+    Gateway[🚪 API Gateway<br/>Kong / AWS API Gateway]
+    
+    %% Application Layer
+    subgraph "Application Layer"
+        AuthService[🔐 Authentication Service<br/>FastAPI + JWT]
+        UserService[👥 User Management Service<br/>FastAPI]
+        DietService[🥗 Diet Plan Service<br/>FastAPI]
+        ProgressService[📊 Progress Tracking Service<br/>FastAPI]
+        NotificationService[🔔 Notification Service<br/>FastAPI + Celery]
+        FileService[📁 File Management Service<br/>FastAPI + S3]
+    end
+    
+    %% Message Queue
+    Queue[📬 Message Queue<br/>RabbitMQ / AWS SQS]
+    
+    %% Cache Layer
+    Cache[⚡ Cache Layer<br/>Redis ElastiCache]
+    
+    %% Database Layer
+    subgraph "Database Layer"
+        PrimaryDB[(🗄️ Primary Database<br/>PostgreSQL RDS)]
+        ReadReplica[(📖 Read Replica<br/>PostgreSQL)]
+        FileStorage[(📦 File Storage<br/>AWS S3 / Azure Blob)]
+    end
+    
+    %% External Services
+    subgraph "External Services"
+        EmailService[📧 Email Service<br/>SendGrid / AWS SES]
+        SMSService[📱 SMS Service<br/>Twilio]
+        PaymentService[💳 Payment Service<br/>Stripe]
+        AnalyticsService[📈 Analytics<br/>Google Analytics]
+    end
+    
+    %% Monitoring & Logging
+    subgraph "Monitoring & Observability"
+        Monitoring[📊 Monitoring<br/>Prometheus + Grafana]
+        Logging[📝 Logging<br/>ELK Stack]
+        APM[🔍 APM<br/>New Relic / DataDog]
+    end
+    
+    %% Security Layer
+    subgraph "Security Layer"
+        WAF[🛡️ Web Application Firewall]
+        VPC[🏠 Virtual Private Cloud]
+        Secrets[🔑 Secrets Manager<br/>AWS Secrets Manager]
+    end
+    
+    %% Client Connections
+    WebApp --> LB
+    MobileApp --> LB
+    AdminPanel --> LB
+    
+    %% Load Balancer to Gateway
+    LB --> WAF
+    WAF --> Gateway
+    
+    %% Gateway to Services
+    Gateway --> AuthService
+    Gateway --> UserService
+    Gateway --> DietService
+    Gateway --> ProgressService
+    Gateway --> NotificationService
+    Gateway --> FileService
+    
+    %% Service Interconnections
+    AuthService --> Cache
+    UserService --> Cache
+    DietService --> Cache
+    ProgressService --> Cache
+    
+    AuthService --> PrimaryDB
+    UserService --> PrimaryDB
+    DietService --> PrimaryDB
+    ProgressService --> PrimaryDB
+    
+    UserService --> ReadReplica
+    DietService --> ReadReplica
+    ProgressService --> ReadReplica
+    
+    NotificationService --> Queue
+    FileService --> FileStorage
+    
+    %% External Service Connections
+    NotificationService --> EmailService
+    NotificationService --> SMSService
+    UserService --> PaymentService
+    
+    %% Monitoring Connections
+    AuthService -.-> Monitoring
+    UserService -.-> Monitoring
+    DietService -.-> Monitoring
+    ProgressService -.-> Monitoring
+    NotificationService -.-> Monitoring
+    FileService -.-> Monitoring
+    
+    AuthService -.-> Logging
+    UserService -.-> Logging
+    DietService -.-> Logging
+    ProgressService -.-> Logging
+    NotificationService -.-> Logging
+    FileService -.-> Logging
+    
+    AuthService -.-> APM
+    UserService -.-> APM
+    DietService -.-> APM
+    ProgressService -.-> APM
+    NotificationService -.-> APM
+    FileService -.-> APM
+    
+    %% Security Connections
+    AuthService --> Secrets
+    UserService --> Secrets
+    DietService --> Secrets
+    ProgressService --> Secrets
+    NotificationService --> Secrets
+    FileService --> Secrets
+    
+    %% Analytics
+    WebApp -.-> AnalyticsService
+    MobileApp -.-> AnalyticsService
+    AdminPanel -.-> AnalyticsService
+    
+    %% Database Replication
+    PrimaryDB -.-> ReadReplica
+    
+    %% Styling
+    classDef client fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef infrastructure fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef service fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    classDef database fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef external fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef monitoring fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+    classDef security fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+    
+    class WebApp,MobileApp,AdminPanel client
+    class LB,Gateway,Queue,Cache infrastructure
+    class AuthService,UserService,DietService,ProgressService,NotificationService,FileService service
+    class PrimaryDB,ReadReplica,FileStorage database
+    class EmailService,SMSService,PaymentService,AnalyticsService external
+    class Monitoring,Logging,APM monitoring
+    class WAF,VPC,Secrets security
+            </div>
+        </div>
+
+        <div id="sequence" class="diagram-container">
+            <div class="diagram-title">🔄 Sequence Diagrams</div>
+            <div class="description">
+                Detailed interaction flows for key system processes.
+            </div>
+            
+            <h3>User Login Process</h3>
+            <div class="mermaid">
+sequenceDiagram
+    participant U as User (Trainer/Admin/Member)
+    participant WA as Web Application
+    participant AG as API Gateway
+    participant AS as Auth Service
+    participant DB as Database
+    participant CS as Cache Service
+    participant NS as Notification Service
+    
+    Note over U,NS: User Login Sequence
+    
+    U->>WA: Enter credentials (email, password)
+    WA->>AG: POST /api/v1/auth/login
+    AG->>AS: Forward login request
+    
+    AS->>DB: Query user by email
+    DB-->>AS: Return user data
+    
+    alt User exists and password valid
+        AS->>AS: Validate password hash
+        AS->>AS: Generate JWT token
+        AS->>CS: Store session data
+        CS-->>AS: Session stored
+        
+        AS->>NS: Send login notification
+        NS-->>AS: Notification queued
+        
+        AS-->>AG: Return JWT token + user data
+        AG-->>WA: Return authentication response
+        WA-->>U: Redirect to dashboard
+        
+        Note over U: User successfully logged in
+        
+    else Invalid credentials
+        AS-->>AG: Return error (401 Unauthorized)
+        AG-->>WA: Return error response
+        WA-->>U: Display error message
+        
+        Note over U: Login failed
+    end
+            </div>
+
+            <h3>Diet Plan Assignment Process</h3>
+            <div class="mermaid">
+sequenceDiagram
+    participant T as Trainer
+    participant WA as Web Application
+    participant AG as API Gateway
+    participant DS as Diet Service
+    participant US as User Service
+    participant DB as Database
+    participant NS as Notification Service
+    participant M as Member
+    
+    Note over T,M: Diet Plan Assignment Process
+    
+    T->>WA: Select member for assignment
+    WA->>AG: GET /api/v1/members/assigned
+    AG->>US: Get trainer's assigned members
+    US->>DB: Query assigned members
+    DB-->>US: Return member list
+    US-->>AG: Return members data
+    AG-->>WA: Return member list
+    WA-->>T: Display assigned members
+    
+    T->>WA: Choose member and diet plan
+    WA->>AG: GET /api/v1/diet-plans/trainer/{trainerId}
+    AG->>DS: Get trainer's diet plans
+    DS->>DB: Query diet plans by trainer
+    DB-->>DS: Return diet plans
+    DS-->>AG: Return plans data
+    AG-->>WA: Return diet plans
+    WA-->>T: Display available plans
+    
+    T->>WA: Assign plan to member
+    WA->>AG: POST /api/v1/assignments
+    Note right of WA: {trainerId, memberId, planId, startDate, endDate, notes}
+    
+    AG->>DS: Create assignment
+    DS->>DB: Validate trainer owns plan
+    DB-->>DS: Plan ownership confirmed
+    
+    DS->>US: Validate member assignment
+    US->>DB: Check member-trainer relationship
+    DB-->>US: Relationship confirmed
+    US-->>DS: Assignment valid
+    
+    DS->>DB: Create assignment record
+    DB-->>DS: Assignment created
+    
+    DS->>NS: Send assignment notification
+    Note right of DS: Notify member of new plan
+    NS->>DB: Store notification
+    DB-->>NS: Notification stored
+    
+    NS->>M: Send push notification
+    NS->>M: Send email notification
+    
+    DS-->>AG: Assignment successful
+    AG-->>WA: Return success response
+    WA-->>T: Display confirmation message
+            </div>
+        </div>
+
+        <div id="activity" class="diagram-container">
+            <div class="diagram-title">⚡ Activity Diagram</div>
+            <div class="description">
+                Workflow process for member progress tracking functionality.
+            </div>
+            <div class="mermaid">
+graph TD
+    Start([Member wants to log progress]) --> Login{Is user logged in?}
+    
+    Login -->|No| LoginPage[Redirect to login page]
+    LoginPage --> LoginProcess[User enters credentials]
+    LoginProcess --> AuthCheck{Authentication successful?}
+    AuthCheck -->|No| LoginError[Display error message]
+    LoginError --> LoginPage
+    AuthCheck -->|Yes| Dashboard
+    
+    Login -->|Yes| Dashboard[Navigate to progress tracking]
+    
+    Dashboard --> CheckAssignment{Has active diet plan assignment?}
+    CheckAssignment -->|No| NoAssignment[Display message: No active plan]
+    NoAssignment --> RequestTrainer[Option to request trainer]
+    RequestTrainer --> End([End])
+    
+    CheckAssignment -->|Yes| ProgressForm[Display progress entry form]
+    
+    ProgressForm --> EnterWeight[Enter current weight]
+    EnterWeight --> ValidateWeight{Weight within valid range?}
+    ValidateWeight -->|No| WeightError[Display weight validation error]
+    WeightError --> EnterWeight
+    ValidateWeight -->|Yes| EnterMeasurements
+    
+    EnterMeasurements[Enter body measurements] --> ValidateMeasurements{Measurements valid?}
+    ValidateMeasurements -->|No| MeasurementError[Display measurement error]
+    MeasurementError --> EnterMeasurements
+    ValidateMeasurements -->|Yes| EnterAdherence
+    
+    EnterAdherence[Rate diet plan adherence] --> ValidateAdherence{Adherence score valid?}
+    ValidateAdherence -->|No| AdherenceError[Display adherence error]
+    AdherenceError --> EnterAdherence
+    ValidateAdherence -->|Yes| OptionalData
+    
+    OptionalData[Enter optional data] --> AddPhotos{Want to add progress photos?}
+    AddPhotos -->|Yes| UploadPhotos[Upload progress photos]
+    UploadPhotos --> ValidatePhotos{Photos valid format/size?}
+    ValidatePhotos -->|No| PhotoError[Display photo upload error]
+    PhotoError --> UploadPhotos
+    ValidatePhotos -->|Yes| AddNotes
+    AddPhotos -->|No| AddNotes
+    
+    AddNotes[Add notes about progress] --> ReviewData[Review entered data]
+    ReviewData --> ConfirmSubmit{Confirm submission?}
+    ConfirmSubmit -->|No| ProgressForm
+    
+    ConfirmSubmit -->|Yes| SaveProgress[Save progress to database]
+    SaveProgress --> SaveSuccess{Save successful?}
+    SaveSuccess -->|No| SaveError[Display save error]
+    SaveError --> ReviewData
+    
+    SaveSuccess -->|Yes| CalculateMetrics[Calculate progress metrics]
+    CalculateMetrics --> UpdateCharts[Update progress charts]
+    UpdateCharts --> NotifyTrainer[Send notification to trainer]
+    NotifyTrainer --> CheckMilestone{Progress milestone reached?}
+    
+    CheckMilestone -->|Yes| SendCongrats[Send congratulations notification]
+    SendCongrats --> DisplaySuccess
+    CheckMilestone -->|No| DisplaySuccess[Display success message]
+    
+    DisplaySuccess --> ShowUpdatedProgress[Show updated progress dashboard]
+    ShowUpdatedProgress --> OfferShare{Offer to share progress?}
+    OfferShare -->|Yes| ShareProgress[Share progress with trainer/social]
+    ShareProgress --> End
+    OfferShare -->|No| End
+    
+    %% Styling
+    classDef startEnd fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef process fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef decision fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef error fill:#ffebee,stroke:#d32f2f,stroke-width:2px
+    
+    class Start,End startEnd
+    class LoginPage,LoginProcess,Dashboard,ProgressForm,EnterWeight,EnterMeasurements,EnterAdherence,OptionalData,UploadPhotos,AddNotes,ReviewData,SaveProgress,CalculateMetrics,UpdateCharts,NotifyTrainer,SendCongrats,DisplaySuccess,ShowUpdatedProgress,ShareProgress,NoAssignment,RequestTrainer process
+    class Login,AuthCheck,CheckAssignment,ValidateWeight,ValidateMeasurements,ValidateAdherence,AddPhotos,ValidatePhotos,ConfirmSubmit,SaveSuccess,CheckMilestone,OfferShare decision
+    class LoginError,WeightError,MeasurementError,AdherenceError,PhotoError,SaveError error
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#3498db',
+                primaryTextColor: '#2c3e50',
+                primaryBorderColor: '#2980b9',
+                lineColor: '#34495e',
+                secondaryColor: '#ecf0f1',
+                tertiaryColor: '#f8f9fa'
+            }
+        });
+    </script>
+</body>
+</html>

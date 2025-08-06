@@ -1,0 +1,117 @@
+graph TB
+    %% Client Layer
+    WebApp[Web Application]
+    MobileApp[Mobile Application]
+    AdminPanel[Admin Panel]
+    
+    %% Load Balancer
+    LB[Load Balancer]
+    
+    %% API Gateway
+    Gateway[API Gateway]
+    
+    %% Application Services
+    AuthService[Authentication Service]
+    UserService[User Management Service]
+    DietService[Diet Plan Service]
+    ProgressService[Progress Tracking Service]
+    NotificationService[Notification Service]
+    FileService[File Management Service]
+    
+    %% Message Queue
+    Queue[Message Queue]
+    
+    %% Cache Layer
+    Cache[Cache Layer]
+    
+    %% Database Layer
+    PrimaryDB[(Primary Database)]
+    ReadReplica[(Read Replica)]
+    FileStorage[(File Storage)]
+    
+    %% External Services
+    EmailService[Email Service]
+    SMSService[SMS Service]
+    PaymentService[Payment Service]
+    AnalyticsService[Analytics Service]
+    
+    %% Monitoring
+    Monitoring[Monitoring]
+    Logging[Logging]
+    APM[APM]
+    
+    %% Security Layer
+    WAF[Web Application Firewall]
+    VPC[Virtual Private Cloud]
+    Secrets[Secrets Manager]
+    
+    %% Client Connections
+    WebApp --> LB
+    MobileApp --> LB
+    AdminPanel --> LB
+    
+    %% Load Balancer to Gateway
+    LB --> WAF
+    WAF --> Gateway
+    
+    %% Gateway to Services
+    Gateway --> AuthService
+    Gateway --> UserService
+    Gateway --> DietService
+    Gateway --> ProgressService
+    Gateway --> NotificationService
+    Gateway --> FileService
+    
+    %% Service Interconnections
+    AuthService --> Cache
+    UserService --> Cache
+    DietService --> Cache
+    ProgressService --> Cache
+    
+    AuthService --> PrimaryDB
+    UserService --> PrimaryDB
+    DietService --> PrimaryDB
+    ProgressService --> PrimaryDB
+    
+    UserService --> ReadReplica
+    DietService --> ReadReplica
+    ProgressService --> ReadReplica
+    
+    NotificationService --> Queue
+    FileService --> FileStorage
+    
+    %% External Service Connections
+    NotificationService --> EmailService
+    NotificationService --> SMSService
+    UserService --> PaymentService
+    
+    %% Monitoring Connections
+    AuthService --> Monitoring
+    UserService --> Monitoring
+    DietService --> Monitoring
+    ProgressService --> Monitoring
+    NotificationService --> Monitoring
+    FileService --> Monitoring
+    
+    AuthService --> Logging
+    UserService --> Logging
+    DietService --> Logging
+    ProgressService --> Logging
+    NotificationService --> Logging
+    FileService --> Logging
+    
+    %% Security Connections
+    AuthService --> Secrets
+    UserService --> Secrets
+    DietService --> Secrets
+    ProgressService --> Secrets
+    NotificationService --> Secrets
+    FileService --> Secrets
+    
+    %% Analytics
+    WebApp --> AnalyticsService
+    MobileApp --> AnalyticsService
+    AdminPanel --> AnalyticsService
+    
+    %% Database Replication
+    PrimaryDB --> ReadReplica

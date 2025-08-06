@@ -1,0 +1,77 @@
+sequenceDiagram
+    participant T as Trainer
+    participant WA as Web Application
+    participant AG as API Gateway
+    participant DS as Diet Service
+    participant US as User Service
+    participant DB as Database
+    participant NS as Notification Service
+    participant M as Member
+    
+    Note over T,M: Diet Plan Assignment Process
+    
+    T->>WA: Select member for assignment
+    WA->>AG: GET /api/v1/members/assigned
+    AG->>US: Get trainer's assigned members
+    US->>DB: Query assigned members
+    DB-->>US: Return member list
+    US-->>AG: Return members data
+    AG-->>WA: Return member list
+    WA-->>T: Display assigned members
+    
+    T->>WA: Choose member and diet plan
+    WA->>AG: GET /api/v1/diet-plans/trainer/{trainerId}
+    AG->>DS: Get trainer's diet plans
+    DS->>DB: Query diet plans by trainer
+    DB-->>DS: Return diet plans
+    DS-->>AG: Return plans data
+    AG-->>WA: Return diet plans
+    WA-->>T: Display available plans
+    
+    T->>WA: Assign plan to member
+    WA->>AG: POST /api/v1/assignments
+    Note right of WA: {trainerId, memberId, planId, startDate, endDate, notes}
+    
+    AG->>DS: Create assignment
+    DS->>DB: Validate trainer owns plan
+    DB-->>DS: Plan ownership confirmed
+    
+    DS->>US: Validate member assignment
+    US->>DB: Check member-trainer relationship
+    DB-->>US: Relationship confirmed
+    US-->>DS: Assignment valid
+    
+    DS->>DB: Create assignment record
+    DB-->>DS: Assignment created
+    
+    DS->>NS: Send assignment notification
+    Note right of DS: Notify member of new plan
+    NS->>DB: Store notification
+    DB-->>NS: Notification stored
+    
+    NS->>M: Send push notification
+    NS->>M: Send email notification
+    
+    DS-->>AG: Assignment successful
+    AG-->>WA: Return success response
+    WA-->>T: Display confirmation message
+    
+    Note over T,M: Member receives and views assignment
+    
+    M->>WA: Login and check notifications
+    WA->>AG: GET /api/v1/notifications
+    AG->>NS: Get user notifications
+    NS->>DB: Query notifications
+    DB-->>NS: Return notifications
+    NS-->>AG: Return notification list
+    AG-->>WA: Return notifications
+    WA-->>M: Display new assignment notification
+    
+    M->>WA: View assigned diet plan
+    WA->>AG: GET /api/v1/assignments/member/{memberId}
+    AG->>DS: Get member assignments
+    DS->>DB: Query active assignments
+    DB-->>DS: Return assignments with plan details
+    DS-->>AG: Return assignment data
+    AG-->>WA: Return plan details
+    WA-->>M: Display diet plan with meals

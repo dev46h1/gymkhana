@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Class Diagram Test - Mermaid 11.9.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.9.0/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .mermaid { background: #f9f9f9; padding: 20px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Class Diagram - Fixed for Mermaid 11.9.0</h1>
+    
+    <div class="mermaid">
+classDiagram
+    class User {
+        +userId : String
+        +username : String
+        +email : String
+        +firstName : String
+        +lastName : String
+        +login()
+        +logout()
+        +updateProfile()
+    }
+    
+    class Admin {
+        +adminLevel : int
+        +department : String
+        +createUser()
+        +updateUser()
+        +deleteUser()
+        +manageMembership()
+    }
+    
+    class Trainer {
+        +experience : int
+        +rating : float
+        +bio : String
+        +createDietPlan()
+        +updateDietPlan()
+        +assignDietPlan()
+        +viewMemberProgress()
+    }
+    
+    class Member {
+        +currentWeight : float
+        +targetWeight : float
+        +height : float
+        +activityLevel : String
+        +updateWeight()
+        +viewDietPlan()
+        +trackProgress()
+    }
+    
+    class DietPlan {
+        +planId : String
+        +planName : String
+        +description : String
+        +duration : int
+        +isActive : bool
+        +addMeal()
+        +removeMeal()
+    }
+    
+    class Progress {
+        +progressId : String
+        +date : String
+        +weight : float
+        +adherenceScore : float
+        +calculateWeightChange()
+    }
+    
+    User <|-- Admin
+    User <|-- Trainer
+    User <|-- Member
+    Trainer --> DietPlan
+    Member --> Progress
+    </div>
+    
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default'
+        });
+    </script>
+</body>
+</html>

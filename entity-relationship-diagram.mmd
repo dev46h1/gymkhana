@@ -1,0 +1,167 @@
+erDiagram
+    USERS {
+        varchar user_id PK
+        varchar username UK
+        varchar email UK
+        varchar password_hash
+        varchar first_name
+        varchar last_name
+        varchar phone_number
+        date date_of_birth
+        enum user_type
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+    
+    ADMINS {
+        varchar user_id PK
+        int admin_level
+        varchar department
+        varchar employee_id
+    }
+    
+    TRAINERS {
+        varchar user_id PK
+        int experience_years
+        decimal rating
+        text bio
+        decimal hourly_rate
+        int max_clients
+    }
+    
+    MEMBERS {
+        varchar user_id PK
+        decimal current_weight
+        decimal target_weight
+        decimal height
+        enum activity_level
+        varchar emergency_contact
+        varchar assigned_trainer_id FK
+    }
+    
+    MEMBERSHIPS {
+        varchar membership_id PK
+        varchar member_id FK
+        enum membership_type
+        date start_date
+        date end_date
+        enum status
+        decimal payment_amount
+        timestamp created_at
+    }
+    
+    DIET_PLANS {
+        varchar plan_id PK
+        varchar plan_name
+        text description
+        varchar created_by FK
+        enum target_goal
+        int duration_days
+        int total_calories
+        decimal protein_grams
+        decimal carbs_grams
+        decimal fats_grams
+        boolean is_public
+        boolean is_active
+        timestamp created_at
+    }
+    
+    INGREDIENTS {
+        varchar ingredient_id PK
+        varchar name UK
+        varchar category
+        int calories_per_100g
+        decimal protein_per_100g
+        decimal carbs_per_100g
+        decimal fats_per_100g
+        boolean is_vegetarian
+        boolean is_vegan
+        timestamp created_at
+    }
+    
+    MEALS {
+        varchar meal_id PK
+        varchar plan_id FK
+        varchar meal_name
+        enum meal_type
+        int meal_order
+        text instructions
+        int prep_time_minutes
+        int calories
+        decimal protein_grams
+    }
+    
+    MEAL_INGREDIENTS {
+        varchar meal_id PK
+        varchar ingredient_id PK
+        decimal quantity
+        varchar unit
+        boolean is_optional
+    }
+    
+    ASSIGNMENTS {
+        varchar assignment_id PK
+        varchar trainer_id FK
+        varchar member_id FK
+        varchar plan_id FK
+        date start_date
+        date end_date
+        enum status
+        timestamp created_at
+    }
+    
+    PROGRESS {
+        varchar progress_id PK
+        varchar member_id FK
+        varchar assignment_id FK
+        date record_date
+        decimal weight
+        decimal adherence_score
+        text notes
+        timestamp created_at
+    }
+    
+    MESSAGES {
+        varchar message_id PK
+        varchar sender_id FK
+        varchar receiver_id FK
+        text content
+        enum message_type
+        timestamp sent_at
+        boolean is_deleted
+    }
+    
+    NOTIFICATIONS {
+        varchar notification_id PK
+        varchar recipient_id FK
+        varchar title
+        text content
+        enum notification_type
+        timestamp sent_time
+        boolean is_active
+    }
+    
+    USERS ||--o{ ADMINS : "is_a"
+    USERS ||--o{ TRAINERS : "is_a"
+    USERS ||--o{ MEMBERS : "is_a"
+    
+    TRAINERS ||--o{ MEMBERS : "assigned_to"
+    MEMBERS ||--o{ MEMBERSHIPS : "has"
+    
+    TRAINERS ||--o{ DIET_PLANS : "creates"
+    DIET_PLANS ||--o{ MEALS : "contains"
+    MEALS ||--o{ MEAL_INGREDIENTS : "includes"
+    INGREDIENTS ||--o{ MEAL_INGREDIENTS : "used_in"
+    
+    TRAINERS ||--o{ ASSIGNMENTS : "creates"
+    MEMBERS ||--o{ ASSIGNMENTS : "receives"
+    DIET_PLANS ||--o{ ASSIGNMENTS : "assigned_as"
+    
+    MEMBERS ||--o{ PROGRESS : "tracks"
+    ASSIGNMENTS ||--o{ PROGRESS : "measured_for"
+    
+    USERS ||--o{ MESSAGES : "sends"
+    USERS ||--o{ MESSAGES : "receives"
+    
+    USERS ||--o{ NOTIFICATIONS : "receives"
